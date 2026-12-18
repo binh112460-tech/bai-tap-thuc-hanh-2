@@ -136,22 +136,38 @@ void ghep(LList L1, LList L2, LList *L){
 	}
 }
 void chentang(LList*L, Data x){
-	Node *p = L->pHead , *q;
+	Node *pp = L->pHead , *q;
 	while(pp!=NULL && pp->infor.masv < x.masv){
 		q= pp;
 		pp=pp->link;
 	}
 	if(pp==L->pHead) insert_Head(L,x);
-	else insert_after(L,q,x);
+	else insert_After(L,q,x);
 }
 void del_Head(LList *L){
 	Node *pp;
-	if(emptyList(*L)), return;
+	if(emptyList(*L)) return;
 	else{
 		pp = L->pHead;
 		free(pp);
-		L->spt-;
+		L->spt--;
 		if(L->pHead==NULL) L->pTail=NULL;
+	}
+}
+void sxchon(LList L){
+	Node *min;
+	Node *i, *j;
+	for(i=L.pHead; i->link != NULL ; i = i->link){
+		min = i;
+		for(j=i->link; j != NULL ; j = j->link){
+			if(j->infor.masv<min->infor.masv)
+				min = j;
+			}
+		if(min!=i){
+			Data t = min->infor;
+			min->infor = i->infor;
+			i->infor = t;
+		}
 	}
 }
 int main() {
@@ -165,6 +181,7 @@ int main() {
         printf("\n2: Them nut vao cuoi danh sach");
         printf("\n3: Them nut vao sau mot nut khac trong danh sach");
         printf("\n4: ghep nhieu danh sach thanh 1 danh sach");
+        printf("\n5: sap xep va in ra danh sach");
         printf("\n9: Duyet ds");
         printf("\n0: Thoat");
         printf("\nMoi ban chon: ");
@@ -202,6 +219,12 @@ int main() {
                 break;
             }
             case 4:
+            	
+            	
+            case 5:
+            	sxchon(L);
+            	processList(L);
+            	break;
             	
             case 9:
                 processList(L);
